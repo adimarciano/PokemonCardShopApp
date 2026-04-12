@@ -1,24 +1,32 @@
 import React from "react";
-import { TextInput, StyleSheet } from "react-native";
+import { StyleSheet, TextInput, View } from "react-native";
 
 export default function SearchBar({ value, onChangeText }: any) {
   return (
-    <TextInput
-      style={styles.input}
-      placeholder="Search Pokemon card..."
-      value={value}
-      onChangeText={onChangeText}
-    />
+    <View style={styles.wrapper}>
+      <TextInput
+        style={styles.input}
+        placeholder="Search Pokemon card..."
+        placeholderTextColor="#888"
+        value={value}
+        onChangeText={onChangeText}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  input: {
+  wrapper: {
     backgroundColor: "white",
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 10,
-    padding: 12,
-    marginBottom: 12,
+    borderRadius: 16,
+    marginBottom: 14,
+    shadowColor: "#000",
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    elevation: 2,
+  },
+  input: {
+    padding: 14,
+    fontSize: 16,
   },
 });

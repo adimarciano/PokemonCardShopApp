@@ -1,5 +1,5 @@
 import React from "react";
-import { Modal, View, Text, StyleSheet, Image } from "react-native";
+import { Image, Modal, StyleSheet, Text, View } from "react-native";
 import CustomButton from "./CustomButton";
 
 export default function DetailsModal({ visible, card, onClose }: any) {

@@ -1,42 +1,61 @@
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, FlatList, Image, Pressable } from 'react-native';
-import { pokemonCards } from '../data/pokemonCards';
+import React, { useMemo, useState } from "react";
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import DetailsModal from "../components/DetailsModal";
+import PokemonCard from "../components/PokemonCard";
+import SearchBar from "../components/SearchBar";
+import { useCart } from "../context/CartContext";
+import { pokemonCards } from "../data/pokemonCards";
+import { PokemonCardType } from "../types/pokemon";
 
-type Props = {
-  goHome: () => void;
-};
+export default function ProductsScreen() {
+  const { addToCart } = useCart();
+  const [search, setSearch] = useState("");
+  const [selectedCard, setSelectedCard] = useState<PokemonCardType | null>(
+    null,
+  );
+  const [modalVisible, setModalVisible] = useState(false);
 
-export default function ProductsScreen({ goHome }: Props) {
-  const [cart, setCart] = useState<string[]>([]);
+  const filteredCards = useMemo(() => {
+    return pokemonCards.filter((card) =>
+      card.name.toLowerCase().includes(search.toLowerCase()),
+    );
+  }, [search]);
 
-  function addToCart(name: string) {
-    setCart([...cart, name]);
-  }
+  const openDetails = (card: PokemonCardType) => {
+    setSelectedCard(card);
+    setModalVisible(true);
+  };
+
+  const closeDetails = () => {
+    setSelectedCard(null);
+    setModalVisible(false);
+  };
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Pokemon Cards</Text>
 
-      <FlatList
-        data={pokemonCards}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <View style={styles.card}>
-            <Image source={{ uri: item.image }} style={styles.image} />
-            <Text style={styles.name}>{item.name}</Text>
-            <Text>Type: {item.pokemonType}</Text>
-            <Text>Price: ${item.price}</Text>
+      <SearchBar value={search} onChangeText={setSearch} />
 
-            <Pressable style={styles.button} onPress={() => addToCart(item.name)}>
-              <Text style={styles.buttonText}>Add to Cart</Text>
-            </Pressable>
-          </View>
-        )}
+     <FlatList
+  data={filteredCards}
+  keyExtractor={(item) => item.id}
+  renderItem={({ item }) => (
+    <PokemonCard
+      card={item}
+      onDetails={() => openDetails(item)}
+      onAdd={() => addToCart(item)}
+    />
+  )}
+  contentContainerStyle={[styles.listContent, { paddingBottom: 40 }]}
+  showsVerticalScrollIndicator={false}
+/>
+
+      <DetailsModal
+        visible={modalVisible}
+        card={selectedCard}
+        onClose={closeDetails}
       />
-
-      <Pressable style={styles.homeButton} onPress={goHome}>
-        <Text style={styles.buttonText}>Back Home</Text>
-      </Pressable>
     </View>
   );
 }
@@ -44,49 +63,16 @@ export default function ProductsScreen({ goHome }: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff8ee',
+    backgroundColor: "#f8f3e8",
     padding: 16,
   },
   title: {
     fontSize: 28,
-    fontWeight: 'bold',
+    fontWeight: "bold",
+    textAlign: "center",
     marginBottom: 16,
-    textAlign: 'center',
   },
-  card: {
-    backgroundColor: 'white',
-    borderRadius: 12,
-    padding: 14,
-    marginBottom: 12,
-  },
-  image: {
-    width: 90,
-    height: 90,
-    alignSelf: 'center',
-    marginBottom: 8,
-  },
-  name: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    marginBottom: 6,
-  },
-  button: {
-    backgroundColor: '#ef5350',
-    padding: 10,
-    borderRadius: 8,
-    marginTop: 10,
-    alignItems: 'center',
-  },
-  homeButton: {
-    backgroundColor: '#5c6bc0',
-    padding: 12,
-    borderRadius: 10,
-    marginTop: 10,
-    alignItems: 'center',
-  },
-  buttonText: {
-    color: 'white',
-    fontWeight: 'bold',
+  listContent: {
+    paddingBottom: 20,
   },
 });

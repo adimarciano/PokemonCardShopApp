@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, FlatList, StyleSheet } from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 import { users } from "../data/user";
 
 export default function ProfileScreen() {
@@ -9,11 +9,11 @@ export default function ProfileScreen() {
     <View style={styles.container}>
       <Text style={styles.title}>Profile</Text>
 
-      <View style={styles.card}>
-        <Text style={styles.label}>Username: {currentUser.username}</Text>
-        <Text style={styles.label}>Email: {currentUser.email}</Text>
-        <Text style={styles.label}>
-          Favorite Pokémon: {currentUser.favoritePokemon}
+      <View style={styles.profileCard}>
+        <Text style={styles.profileText}>Username: {currentUser.username}</Text>
+        <Text style={styles.profileText}>Email: {currentUser.email}</Text>
+        <Text style={styles.profileText}>
+          Favorite Pokemon: {currentUser.favoritePokemon}
         </Text>
       </View>
 
@@ -23,12 +23,12 @@ export default function ProfileScreen() {
         data={users}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <View style={styles.userRow}>
-            <Text style={styles.userText}>
-              {item.username} - {item.favoritePokemon}
-            </Text>
+          <View style={styles.userCard}>
+            <Text style={styles.userText}>{item.username}</Text>
+            <Text style={styles.userSubtext}>{item.favoritePokemon}</Text>
           </View>
         )}
+        contentContainerStyle={styles.listContent}
       />
     </View>
   );
@@ -37,22 +37,23 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f9f9f9",
+    backgroundColor: "#f8f3e8",
     padding: 16,
   },
   title: {
     fontSize: 28,
     fontWeight: "bold",
+    textAlign: "center",
     marginBottom: 16,
   },
-  card: {
-    backgroundColor: "white",
+  profileCard: {
+    backgroundColor: "#fff",
+    borderRadius: 16,
     padding: 16,
-    borderRadius: 12,
     marginBottom: 20,
   },
-  label: {
-    fontSize: 17,
+  profileText: {
+    fontSize: 16,
     marginBottom: 8,
   },
   subtitle: {
@@ -60,13 +61,22 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     marginBottom: 12,
   },
-  userRow: {
-    backgroundColor: "white",
-    padding: 12,
-    borderRadius: 10,
-    marginBottom: 8,
+  userCard: {
+    backgroundColor: "#fff",
+    borderRadius: 14,
+    padding: 14,
+    marginBottom: 10,
   },
   userText: {
-    fontSize: 16,
+    fontSize: 17,
+    fontWeight: "bold",
+  },
+  userSubtext: {
+    fontSize: 15,
+    color: "#555",
+    marginTop: 4,
+  },
+  listContent: {
+    paddingBottom: 20,
   },
 });
