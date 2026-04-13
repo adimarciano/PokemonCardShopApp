@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import DetailsModal from "../components/DetailsModal";
 import PokemonCard from "../components/PokemonCard";
+import PopupModal from "../components/PopupModal";
 import SearchBar from "../components/SearchBar";
 import { useCart } from "../context/CartContext";
 import { pokemonCards } from "../data/pokemonCards";
@@ -14,6 +15,8 @@ export default function ProductsScreen() {
     null,
   );
   const [modalVisible, setModalVisible] = useState(false);
+  const [showPopupModal, setShowPopupModal] = useState(false);
+  const [addedCardName, setAddedCardName] = useState("");
 
   const filteredCards = useMemo(() => {
     return pokemonCards.filter((card) =>
@@ -31,30 +34,45 @@ export default function ProductsScreen() {
     setModalVisible(false);
   };
 
+  const handleAddToCart = (card: PokemonCardType) => {
+    addToCart(card);
+    setAddedCardName(card.name);
+    setShowPopupModal(true);
+  };
+
+  const handleClosePopup = () => {
+    setShowPopupModal(false);
+  };
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Pokemon Cards</Text>
 
       <SearchBar value={search} onChangeText={setSearch} />
 
-     <FlatList
-  data={filteredCards}
-  keyExtractor={(item) => item.id}
-  renderItem={({ item }) => (
-    <PokemonCard
-      card={item}
-      onDetails={() => openDetails(item)}
-      onAdd={() => addToCart(item)}
-    />
-  )}
-  contentContainerStyle={[styles.listContent, { paddingBottom: 40 }]}
-  showsVerticalScrollIndicator={false}
-/>
+      <FlatList
+        data={filteredCards}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <PokemonCard
+            card={item}
+            onDetails={() => openDetails(item)}
+            onAdd={() => handleAddToCart(item)}
+          />
+        )}
+        contentContainerStyle={[styles.listContent, { paddingBottom: 40 }]}
+        showsVerticalScrollIndicator={false}
+      />
 
       <DetailsModal
         visible={modalVisible}
         card={selectedCard}
         onClose={closeDetails}
+      />
+      <PopupModal
+        show={showPopupModal}
+        cardName={addedCardName}
+        onClose={handleClosePopup}
       />
     </View>
   );
