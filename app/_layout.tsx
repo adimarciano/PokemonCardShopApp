@@ -57,6 +57,7 @@ export default function RootLayout() {
             ),
           }}
         />
+        <Tabs.Screen name="admin" options={{ href: null }} />
       </Tabs>
     </CartProvider>
   );
