@@ -5,11 +5,13 @@ import PokemonCard from "../components/PokemonCard";
 import PopupModal from "../components/PopupModal";
 import SearchBar from "../components/SearchBar";
 import { useCart } from "../context/CartContext";
+import { useUserCards } from "../context/UserCardsContext";
 import { pokemonCards } from "../data/pokemonCards";
 import { PokemonCardType } from "../types/pokemon";
 
 export default function ProductsScreen() {
   const { addToCart } = useCart();
+  const { userCards } = useUserCards();
   const [search, setSearch] = useState("");
   const [selectedCard, setSelectedCard] = useState<PokemonCardType | null>(
     null,
@@ -19,10 +21,10 @@ export default function ProductsScreen() {
   const [addedCardName, setAddedCardName] = useState("");
 
   const filteredCards = useMemo(() => {
-    return pokemonCards.filter((card) =>
+    return [...userCards, ...pokemonCards].filter((card) =>
       card.name.toLowerCase().includes(search.toLowerCase()),
     );
-  }, [search]);
+  }, [search, userCards]);
 
   const openDetails = (card: PokemonCardType) => {
     setSelectedCard(card);

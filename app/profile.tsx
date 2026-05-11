@@ -1,9 +1,11 @@
+import { useRouter } from "expo-router";
 import React from "react";
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { users } from "../data/user";
 
 export default function ProfileScreen() {
   const currentUser = users[0];
+  const router = useRouter();
 
   return (
     <View style={styles.container}>
@@ -16,6 +18,13 @@ export default function ProfileScreen() {
           Favorite Pokemon: {currentUser.favoritePokemon}
         </Text>
       </View>
+
+      <TouchableOpacity
+        style={styles.adminBtn}
+        onPress={() => router.push("/(admin)/login")}
+      >
+        <Text style={styles.adminBtnText}>Admin Panel</Text>
+      </TouchableOpacity>
 
       <Text style={styles.subtitle}>Users List</Text>
 
@@ -78,5 +87,17 @@ const styles = StyleSheet.create({
   },
   listContent: {
     paddingBottom: 20,
+  },
+  adminBtn: {
+    backgroundColor: "#1a1a2e",
+    borderRadius: 10,
+    paddingVertical: 12,
+    alignItems: "center",
+    marginBottom: 20,
+  },
+  adminBtnText: {
+    color: "#fff",
+    fontWeight: "bold",
+    fontSize: 15,
   },
 });

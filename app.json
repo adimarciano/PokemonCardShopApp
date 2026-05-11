@@ -18,7 +18,13 @@
       "output": "static"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow PokemonCardShopApp to access your camera to photograph your cards."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

@@ -10,7 +10,7 @@ export default function AdminLoginScreen() {
 
   function Check() {
     if (username === "admin" && password === "admin123") {
-      router.push("/(admin)/dashboard");
+      router.replace("/(admin)/dashboard");
     } else {
       setError("Invalid username or password.");
     }

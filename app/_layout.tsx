@@ -2,9 +2,11 @@ import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import React from "react";
 import { CartProvider } from "../context/CartContext";
+import { UserCardsProvider } from "../context/UserCardsContext";
 
 export default function RootLayout() {
   return (
+    <UserCardsProvider>
     <CartProvider>
       <Tabs
         screenOptions={{
@@ -57,8 +59,18 @@ export default function RootLayout() {
             ),
           }}
         />
-        <Tabs.Screen name="admin" options={{ href: null }} />
+        <Tabs.Screen
+          name="upload"
+          options={{
+            title: "Upload",
+            tabBarIcon: ({ color, size }) => (
+              <Ionicons name="camera-outline" size={size} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen name="admin" options={{ href: null, tabBarItemStyle: { display: "none" } }} />
       </Tabs>
     </CartProvider>
+    </UserCardsProvider>
   );
 }
